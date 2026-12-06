@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import { type Blog, categoryLabel, formatDate } from "../lib/blog";
+
+interface Props {
+  blog: Blog;
+  showMeta?: boolean;
+}
+const { blog, showMeta = true } = Astro.props;
+const href = `/posts/${blog.id}/`;
+// アイキャッチがなければ After 画像で代用
+const thumb = blog.eyecatch ?? blog.afterImage;
+---
+<article class="post-card">
+  <div class="photo">
+    {thumb
+      ? <Image src={thumb} alt="" width={640} format="webp" loading="lazy" />
+      : "記事のメイン写真"}
+  </div>
+  <p class="post-card__category">{categoryLabel(blog)}</p>
+  <h3 class="post-card__title"><a href={href}>{blog.title}</a></h3>
+  {showMeta && (
+    <div class="post-card__meta">
+      {blog.brand && <span>{blog.brand}</span>}
+      <time datetime={blog.pubDate.toISOString()}>{formatDate(blog.pubDate)}</time>
+    </div>
+  )}
+</article>

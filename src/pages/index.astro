@@ -1,11 +1,75 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BeforeAfter from "../components/BeforeAfter.astro";
+import CareKarte from "../components/CareKarte.astro";
+import PostCard from "../components/PostCard.astro";
+import { getPosts } from "/src/lib/blog";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// 下書き(draft: true)を除いて、新しい順に7件
+const [latest, ...rest] = await getPosts({ limit: 7 });
+
+// 「いつも使っている道具」は当面ここで管理
+const tools = [
+  { kind: "クリーナー", name: "[商品名]", href: "#" },
+  { kind: "乳化性クリーム", name: "[商品名]", href: "#" },
+  { kind: "ワックス", name: "[商品名]", href: "#" },
+  { kind: "ブラシ", name: "[商品名]", href: "#" },
+];
 ---
+<BaseLayout>
+  {latest && (
+    <section class="container hero" aria-labelledby="latest-title">
+      <p class="hero__label">最新のレビュー</p>
+      <div class="hero__body">
+        <BeforeAfter before={latest.beforeImage} after={latest.afterImage} />
+        <div class="hero__text">
+          <h1 class="hero__title" id="latest-title">{latest.title}</h1>
+          {latest.lead && <p class="hero__lead">{latest.lead}</p>}
+          <CareKarte blog={latest} />
+          <a class="btn btn--dark" href={`/posts/${latest.id}/`}>記事を読む</a>
+        </div>
+      </div>
+    </section>
+  )}
 
-<Layout>
-	<Welcome />
-</Layout>
+  <section class="band" aria-labelledby="list-title">
+    <div class="container section">
+      <div class="section__head">
+        <h2 class="section__title" id="list-title">記事一覧</h2>
+        <nav class="chips" aria-label="カテゴリ">
+          <a class="chip" href="/" aria-current="page">すべて</a>
+          <a class="chip" href="/category/shoes/">靴のレビュー</a>
+          <a class="chip" href="/category/items/">ケア用品レビュー</a>
+        </nav>
+      </div>
+      <div class="post-grid">
+        {rest.map((blog) => <PostCard blog={blog} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="items-title">
+    <h2 class="section__title" id="items-title">いつも使っている道具</h2>
+    <p class="section__lead">レビューで繰り返し登場するケア用品です。</p>
+    <div class="tool-grid">
+      {tools.map((t) => (
+        <a class="tool" href={t.href}>
+          <div class="photo">商品写真</div>
+          <span class="tool__kind">{t.kind}</span>
+          <span class="tool__name">{t.name}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="service" aria-labelledby="service-title">
+    <div class="container service__inner">
+      <div class="service__text">
+        <p class="service__status">準備中</p>
+        <h2 class="service__title" id="service-title">あなたの靴も磨きます</h2>
+        <p class="service__lead">[サービスの説明]</p>
+      </div>
+      <a class="btn btn--light" href="/service/">サービス内容を見る</a>
+    </div>
+  </section>
+</BaseLayout>

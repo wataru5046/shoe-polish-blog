@@ -1,0 +1,14 @@
+---
+interface Props {
+  siteName: string;
+}
+const { siteName } = Astro.props;
+---
+<footer class="container site-footer">
+  <span>© {siteName}</span>
+  <nav aria-label="フッターメニュー">
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/tokushoho/">特定商取引法に基づく表記</a>
+    <a href="/contact/">お問い合わせ</a>
+  </nav>
+</footer>

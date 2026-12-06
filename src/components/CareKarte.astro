@@ -1,0 +1,66 @@
+---
+import type { Blog } from "../lib/blog";
+
+interface Props {
+  blog: Blog;
+  variant?: "compact" | "article"; // compact = トップ用、article = 記事ページ用
+}
+const { blog, variant = "compact" } = Astro.props;
+
+const isRepair = blog.category === "repair";
+
+const rows = isRepair
+  ? // 修理記事
+    variant === "article"
+    ? [
+        ["ブランド", blog.brand],
+        ["モデル", blog.model],
+        ["修理店", blog.repairShop],
+        ["修理内容", blog.repairMenu],
+        ["修理料金", blog.repairPrice],
+        ["修理期間", blog.repairDays],
+      ]
+    : [
+        ["ブランド", blog.brand],
+        ["修理内容", blog.repairMenu],
+        ["修理料金", blog.repairPrice],
+        ["修理期間", blog.repairDays],
+      ]
+  : // 磨き・レビュー記事
+    variant === "article"
+    ? [
+        ["ブランド", blog.brand],
+        ["モデル", blog.model],
+        ["サイズ", blog.size],
+        ["購入場所", blog.shop],
+        ["購入価格", blog.price],
+        ["購入時の状態", blog.condition],
+        ["作業時間", blog.workTime],
+      ]
+    : [
+        ["ブランド", blog.brand],
+        ["購入価格", blog.price],
+        ["購入時の状態", blog.condition],
+        ["作業時間", blog.workTime],
+      ];
+const filled = rows.filter(([, v]) => v);
+const isArticle = variant === "article";
+const title = isRepair ? "修理カルテ" : "ケアカルテ";
+---
+{filled.length > 0 && (
+  isArticle ? (
+    <section class="karte karte--article" aria-labelledby="karte-title">
+      <h2 class="karte__title" id="karte-title">{title}</h2>
+      <dl>
+        {filled.map(([label, value]) => (<><dt>{label}</dt><dd>{value}</dd></>))}
+      </dl>
+    </section>
+  ) : (
+    <div class="karte">
+      <p class="karte__title">{title}</p>
+      <dl>
+        {filled.map(([label, value]) => (<><dt>{label}</dt><dd>{value}</dd></>))}
+      </dl>
+    </div>
+  )
+)}

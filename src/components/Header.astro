@@ -1,0 +1,17 @@
+---
+interface Props {
+  siteName: string;
+}
+const { siteName } = Astro.props;
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-logo" href="/">{siteName}</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="/category/shoes/">レビュー</a>
+      <a href="/category/items/">ケア用品</a>
+      <a href="/service/">シューケアサービス</a>
+      <a href="/about/">このブログについて</a>
+    </nav>
+  </div>
+</header>

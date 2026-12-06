@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  before?: ImageMetadata;
+  after?: ImageMetadata;
+  beforeNote?: string;
+  afterNote?: string;
+  wide?: boolean; // 記事ページ用（4:3）
+  class?: string;
+}
+const { before, after, beforeNote, afterNote, wide = false, class: className = "" } = Astro.props;
+---
+<div class:list={["before-after", { "before-after--wide": wide }, className]}>
+  <figure>
+    <div class="photo">
+      {after
+        ? <Image src={after} alt="磨いた後の状態" width={900} format="webp" loading="eager" />
+        : "磨いた後の写真"}
+    </div>
+    <figcaption>After{afterNote && `：${afterNote}`}</figcaption>
+  </figure>
+  <figure>
+    <div class="photo">
+      {before
+        ? <Image src={before} alt="購入時の状態" width={900} format="webp" loading="eager" />
+        : "購入時の写真"}
+    </div>
+    <figcaption>Before{beforeNote && `：${beforeNote}`}</figcaption>
+  </figure>
+
+</div>

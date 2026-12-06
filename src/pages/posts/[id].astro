@@ -1,0 +1,41 @@
+---
+// src/pages/posts/[...id].astro
+import "/src/styles/article.css";
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BeforeAfter from "../../components/BeforeAfter.astro";
+import CareKarte from "../../components/CareKarte.astro";
+import { categoryLabel, formatDate } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const blog = { id: post.id, ...post.data };
+---
+<BaseLayout title={blog.title} description={blog.description ?? blog.lead}>
+  <article class="container article">
+    <header class="article__head">
+      <p class="article__category">{categoryLabel(blog)}</p>
+      <h1 class="article__title">{blog.title}</h1>
+      <time datetime={blog.pubDate.toISOString()}>{formatDate(blog.pubDate)}</time>
+      {blog.lead && <p class="article__lead">{blog.lead}</p>}
+    </header>
+
+    <BeforeAfter
+      before={blog.beforeImage}
+      after={blog.afterImage}
+      beforeNote={blog.beforeNote}
+      afterNote={blog.afterNote}
+      wide
+    />
+
+
+    <div class="article__body">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

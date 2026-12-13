@@ -7,27 +7,32 @@ interface Props {
   after?: ImageMetadata;
   beforeNote?: string;
   afterNote?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
   wide?: boolean; // 記事ページ用（4:3）
   class?: string;
 }
-const { before, after, beforeNote, afterNote, wide = false, class: className = "" } = Astro.props;
+const {
+  before, after, beforeNote, afterNote,
+  beforeLabel = "Before", afterLabel = "After",
+  wide = false, class: className = "" } = Astro.props;
 ---
 <div class:list={["before-after", { "before-after--wide": wide }, className]}>
   <figure>
     <div class="photo">
       {after
-        ? <Image src={after} alt="磨いた後の状態" width={900} format="webp" loading="eager" />
+        ? <Image src={after} alt={afterLabel === "After" ? "磨いた後の状態" : afterLabel} width={900} format="webp" loading="eager" />
         : "磨いた後の写真"}
     </div>
-    <figcaption>After{afterNote && `：${afterNote}`}</figcaption>
+    <figcaption>{afterLabel}{afterNote && `：${afterNote}`}</figcaption>
   </figure>
   <figure>
     <div class="photo">
       {before
-        ? <Image src={before} alt="購入時の状態" width={900} format="webp" loading="eager" />
+        ? <Image src={before} alt={beforeLabel === "Before" ? "購入時の状態" : beforeLabel} width={900} format="webp" loading="eager" />
         : "購入時の写真"}
     </div>
-    <figcaption>Before{beforeNote && `：${beforeNote}`}</figcaption>
+    <figcaption>{beforeLabel}{beforeNote && `：${beforeNote}`}</figcaption>
   </figure>
 
 </div>

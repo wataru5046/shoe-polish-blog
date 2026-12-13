@@ -21,6 +21,9 @@ const blog = defineCollection({
       afterImage: image().optional(),
       beforeNote: z.string().optional(),
       afterNote: z.string().optional(),
+      // 比較記事などで「Before / After」以外の見出しにしたいとき（例: 商品名）
+      beforeLabel: z.string().optional(),
+      afterLabel: z.string().optional(),
 
       // ケアカルテ
       brand: z.string().optional(),

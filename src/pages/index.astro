@@ -21,7 +21,12 @@ const tools = [
     <section class="container hero" aria-labelledby="latest-title">
       <p class="hero__label">最新のレビュー</p>
       <div class="hero__body">
-        <BeforeAfter before={latest.beforeImage} after={latest.afterImage} />
+        <BeforeAfter
+          before={latest.beforeImage}
+          after={latest.afterImage}
+          beforeLabel={latest.beforeLabel}
+          afterLabel={latest.afterLabel}
+        />
         <div class="hero__text">
           <h1 class="hero__title" id="latest-title">{latest.title}</h1>
           {latest.lead && <p class="hero__lead">{latest.lead}</p>}

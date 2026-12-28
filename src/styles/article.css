@@ -120,9 +120,12 @@
 
 /* ---------- 画像（1枚） ---------- */
 /* 縦長の写真が画面いっぱいにならないよう高さを抑え、写真全体を見せる */
+/* 元画像（幅1200px前後）が高精細画面でぼやけないよう、表示幅は最大600pxにして中央寄せ */
 .article__body img {
   display: block;
   width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
   height: auto;
   max-height: min(75vh, 640px);
   object-fit: contain;

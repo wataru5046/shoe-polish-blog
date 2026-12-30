@@ -4,6 +4,8 @@ description: 中古で9,700円で購入した、カビと黒ずみがひどい�
 lead: クリーナーではびくともしなかった黒ずみ。サドルソープで丸洗いして、レッドウィングを蘇らせます。
 pubDate: 2026-12-29
 category: items
+beforeImage: ./before-front.jpg
+afterImage: ./after-front.jpg
 ---
 
 中古で**レッドウィング875**を**9,700円**で購入しました。

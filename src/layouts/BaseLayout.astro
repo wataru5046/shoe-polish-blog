@@ -10,7 +10,7 @@ interface Props {
 
 const SITE_NAME = "靴磨きのワタリッシュ";
 // GA4 の測定ID（公開情報なのでコードに直接書く）。本番ビルドのときだけタグを出す
-const GA_ID = "G-EPHCXNTEZR";
+const GA_ID = "G-06KGV6YW6Y";
 const enableGA = import.meta.env.PROD;
 const { title, description = "" } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
@@ -27,7 +27,7 @@ const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', 'G-EPHCXNTEZR');
+          gtag('config', 'G-06KGV6YW6Y');
         </script>
       </>
     )}
